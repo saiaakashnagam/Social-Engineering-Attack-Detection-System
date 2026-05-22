@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  # MongoDB Production Datastore Node
+  mongodb-container:
+    image: mongo:latest
+    container_name: aegis-datastore
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - aegis-network
+    restart: unless-stopped
+
+  # Core FastAPI API Gateway & Threat Engine
+  backend-service:
+    build:
+      context: ../backend
+      dockerfile: ../docker/backend.Dockerfile
+    container_name: aegis-backend-service
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGODB_URI=mongodb://mongodb-container:27017
+      - DATABASE_NAME=social_engineering_detection
+      - JWT_SECRET_KEY=CYBER_SECURITY_SECRET_GATEWAY_KEY_2026
+      - DEFAULT_ADMIN_USER=admin
+      - DEFAULT_ADMIN_EMAIL=admin@secops.io
+      - DEFAULT_ADMIN_PASSWORD=SecOpsAdmin2026!
+    depends_on:
+      - mongodb-container
+    networks:
+      - aegis-network
+    restart: unless-stopped
+
+  # High-Fidelity Nginx-Backed React Web Panel
+  frontend-web:
+    build:
+      context: ../frontend
+      dockerfile: ../docker/frontend.Dockerfile
+    container_name: aegis-frontend-web
+    ports:
+      - "80:80"
+    depends_on:
+      - backend-service
+    networks:
+      - aegis-network
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
+
+networks:
+  aegis-network:
+    driver: bridge

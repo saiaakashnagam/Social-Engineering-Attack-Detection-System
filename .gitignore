@@ -1,0 +1,67 @@
+# Node dependency directory
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Production build outputs
+dist/
+build/
+out/
+
+# Local configuration and secret files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+*.env
+*.env.*
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+*.egg-info/
+.eggs/
+dist/
+build/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+venv/
+.venv/
+env/
+ENV/
+
+# Model checkpoints / dynamic ML assets
+ml-engine/models/naive_bayes_model.pkl
+ml-engine/models/random_forest_model.pkl
+ml-engine/models/vectorizer.pkl
+backend/app/static_models/naive_bayes_model.pkl
+backend/app/static_models/random_forest_model.pkl
+backend/app/static_models/vectorizer.pkl
+*.pkl
+*.joblib
+*.h5
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Agent and temporary app data
+.gemini/
+antigravity/
+.system_generated/
+*.log
